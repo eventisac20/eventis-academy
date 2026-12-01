@@ -1,676 +1,660 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="fr">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2299.77">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventis Academy — Formations & Événements</title>
+  <style>
+    :root {
+      --bg-dark: #06101f;
+      --card-bg: #0e1f3a;
+      --card-hover: #162e54;
+      --accent: #1d4ed8;
+      --accent-bright: #3b82f6;
+      --gold: #facc15;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #0d2346 0%, var(--bg-dark) 55%);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 92px;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 26px 16px;
+    }
+
+    /* En-tête */
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .logo-ring {
+      width: 122px;
+      height: 122px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent-bright), rgba(59, 130, 246, 0.15));
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.28);
+    }
+
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: var(--card-bg);
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .tagline {
+      margin-top: 8px;
+      color: #60a5fa;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Réseaux sociaux */
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .socials a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .socials a:hover {
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .socials svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Encadré des prochaines dates */
+    .sessions-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      font-size: 0.94rem;
+    }
+
+    .sessions-box p {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+      flex-shrink: 0;
+    }
+
+    .sessions-box strong {
+      color: #93c5fd;
+    }
+
+    .stats {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Navigation rapide */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 26px;
+    }
+
+    .quick-nav a {
+      background: var(--card-bg);
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      border: 1px solid var(--border-subtle);
+      transition: background 0.15s ease;
+    }
+
+    .quick-nav a:hover {
+      background: var(--card-hover);
+    }
+
+    /* Sections */
+    section {
+      margin-top: 30px;
+    }
+
+    .section-title {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border-subtle);
+    }
+
+    /* Cartes Formations */
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 10px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+
+    .card img {
+      width: 76px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: #081529;
+    }
+
+    .card-body {
+      flex: 1;
+    }
+
+    .card-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #60a5fa;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card-arrow {
+      color: #60a5fa;
+      font-size: 1.1rem;
+      padding-right: 6px;
+    }
+
+    /* Galeries Laboratoires & Conférences */
+    .gallery-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .gallery-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .fb-badge {
+      font-size: 0.75rem;
+      color: #93c5fd;
+      text-decoration: none;
+      background: rgba(59, 130, 246, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .thumb-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .thumb-strip a {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .thumb-strip img {
+      width: 82px;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.15s ease;
+    }
+
+    .thumb-strip a:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Archives par ville */
+    .archive-city-block {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .city-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      color: #60a5fa;
+      font-size: 1.05rem;
+      padding-top: 2px;
+    }
+
+    .year-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .reel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      margin-right: 6px;
+      font-size: 0.78rem;
+      color: #93c5fd;
+      text-decoration: none;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* Formulaire intégré */
+    .form-wrapper {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 6px;
+    }
+
+    .form-wrapper iframe {
+      width: 100%;
+      height: 760px;
+      border: 0;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .form-fallback {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .form-fallback a {
+      color: #60a5fa;
+      text-decoration: underline;
+    }
+
+    /* Bouton fixe en bas */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px 16px;
+      background: rgba(6, 16, 31, 0.92);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-subtle);
+      z-index: 50;
+    }
+
+    .sticky-cta a {
+      display: block;
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+      background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.35);
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="fr"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Eventis Academy — Formations &amp; Événements&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--bg-dark: #06101f;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--card-bg: #0e1f3a;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--card-hover: #162e54;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--accent: #1d4ed8;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--accent-bright: #3b82f6;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--gold: #facc15;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--text-main: #f8fafc;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--text-muted: #cbd5e1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--border-subtle: rgba(255, 255, 255, 0.09);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>* {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>html {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>scroll-behavior: smooth;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: radial-gradient(circle at top, #0d2346 0%, var(--bg-dark) 55%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-main);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.5;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding-bottom: 92px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.container {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 560px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 26px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* En-tête */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.hero {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 22px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.logo-ring {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 122px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 122px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, var(--accent-bright), rgba(59, 130, 246, 0.15));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 28px rgba(59, 130, 246, 0.28);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.logo-ring img {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>object-fit: cover;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card-bg);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>h1 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: Georgia, "Times New Roman", serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.75rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.06em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.subtitle {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.92rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.tagline {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #60a5fa;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.08em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Réseaux sociaux */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.socials {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 18px 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.socials a {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 44px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 44px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card-bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-main);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.15s ease, background 0.15s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.socials a:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card-hover);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-2px);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.socials svg {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>fill: currentColor;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Encadré des prochaines dates */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.sessions-box {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card-bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px 18px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.94rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.sessions-box p {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 6px 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.dot {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 9px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 9px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #ef4444;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 8px #ef4444;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-shrink: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.sessions-box strong {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #93c5fd;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.stats {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.84rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Navigation rapide */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.quick-nav {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 26px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.quick-nav a {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card-bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-main);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.84rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.15s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.quick-nav a:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card-hover);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Sections */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>section {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 30px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.section-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.84rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.09em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding-bottom: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px dashed var(--border-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Cartes Formations */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card-bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-main);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.15s ease, transform 0.15s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card-hover);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-1px);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card img {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 76px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 76px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>object-fit: cover;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-shrink: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #081529;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex: 1;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-meta {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #60a5fa;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.05em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.94rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-sub {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-arrow {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #60a5fa;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding-right: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Galeries Laboratoires &amp; Conférences */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.gallery-card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card-bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.gallery-header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.gallery-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.fb-badge {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.75rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #93c5fd;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(59, 130, 246, 0.14);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 4px 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.thumb-strip {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow-x: auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding-bottom: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.thumb-strip a {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-shrink: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.thumb-strip img {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 82px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 82px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>object-fit: cover;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.15s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.thumb-strip a:hover img {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: scale(1.04);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Archives par ville */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.archive-city-block {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: 96px 1fr;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card-bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.city-name {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: Georgia, "Times New Roman", serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #60a5fa;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.05rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding-top: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.year-label {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.reel-pill {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-right: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #93c5fd;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(59, 130, 246, 0.12);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(59, 130, 246, 0.25);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 5px 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Formulaire intégré */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.form-wrapper {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card-bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.form-wrapper iframe {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 760px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.form-fallback {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.82rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.form-fallback a {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #60a5fa;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: underline;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Bouton fixe en bas */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.sticky-cta {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>bottom: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>right: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(6, 16, 31, 0.92);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(8px);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-top: 1px solid var(--border-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 50;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.sticky-cta a {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 560px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(90deg, var(--accent), var(--accent-bright));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.03em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 6px 20px rgba(29, 78, 216, 0.35);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- En-tête --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="hero"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="logo-ring"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;img src="images/logo.jpg" alt="Eventis Academy Logo" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;EVENTIS ACADEMY&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="subtitle"&gt;Formations pratiques • Accompagnement • Développement des compétences&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="tagline"&gt;✦ Learning by doing&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="socials"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Instagram --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="https://www.instagram.com/eventis.academy?lqvp=Z3c0eGMwZzVia3Jp" target="_blank" rel="noopener" aria-label="Instagram"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/&gt;&lt;/svg&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Facebook --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="https://www.facebook.com/share/1CPDC1ixSh/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/&gt;&lt;/svg&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- TikTok --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="https://www.tiktok.com/@eventis.academy?_r=1&amp;_t=ZS-9BjmvP3PorE" target="_blank" rel="noopener" aria-label="TikTok"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;svg viewBox="0 0 24 24"&gt;&lt;path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/&gt;&lt;/svg&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Prochaines sessions --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="sessions-box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;&lt;span class="dot"&gt;&lt;/span&gt;&lt;strong&gt;Constantine :&lt;/strong&gt; 02-03-04-05 Décembre 2026&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;&lt;span class="dot"&gt;&lt;/span&gt;&lt;strong&gt;Alger (Val d'Hydra) :&lt;/strong&gt; 23-24-25-26 Décembre 2026&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="stats"&gt;+7000 candidats formés • Alger • Constantine • Annaba • Sétif&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Navigation rapide --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="quick-nav"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#formations"&gt;🎓 Formations&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#laboratoires"&gt;🧪 Laboratoires&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#conferences"&gt;🎤 Conférences&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#archives"&gt;📁 Archives&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#inscription"&gt;📋 Inscription&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Section Formations à venir --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="formations"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="section-title"&gt;🎓 Prochaines Formations — Décembre 2026&lt;/h2&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a class="card" href="https://www.facebook.com/share/p/18hHmBKKBe/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;img src="images/constantine-dec-2026.jpg" alt="Formation Constantine Décembre 2026" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-meta"&gt;Constantine • 02-03-04-05 Décembre&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;Formation Délégué Médical, Pharmaceutique et Commercial&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-sub"&gt;Animée par Dr. Mebarek Said • Voir l'affiche sur Facebook&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="card-arrow"&gt;↗️&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/a&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a class="card" href="https://www.facebook.com/share/p/156w4L8Nwyo/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;img src="images/alger-dec-2026.jpg" alt="Formation Alger Décembre 2026" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-body"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-meta"&gt;Alger (Val d'Hydra) • 23-24-25-26 Décembre&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-title"&gt;Formation Délégué Médical, Pharmaceutique et Commercial&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card-sub"&gt;Animée par Dr. Mebarek Said • Voir l'affiche sur Facebook&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="card-arrow"&gt;↗️&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Section Laboratoires --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="laboratoires"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="section-title"&gt;🧪 Formations — Laboratoires&lt;/h2&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gallery-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="gallery-header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="gallery-title"&gt;Laboratoires New Galenica&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a class="fb-badge" href="https://www.facebook.com/share/1FvCFNrDG3/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;Voir sur Facebook ↗️&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="thumb-strip"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="https://www.facebook.com/share/1FvCFNrDG3/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;&lt;img src="images/labo-new-galenica-1.jpg" alt="New Galenica 1" /&gt;&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="https://www.facebook.com/share/1FvCFNrDG3/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;&lt;img src="images/labo-new-galenica-2.jpg" alt="New Galenica 2" /&gt;&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="https://www.facebook.com/share/1FvCFNrDG3/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;&lt;img src="images/labo-new-galenica-3.jpg" alt="New Galenica 3" /&gt;&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="https://www.facebook.com/share/1FvCFNrDG3/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;&lt;img src="images/labo-new-galenica-4.jpg" alt="New Galenica 4" /&gt;&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gallery-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="gallery-header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="gallery-title"&gt;Laboratoire Win Pharma&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a class="fb-badge" href="https://www.facebook.com/share/1FDzH3kpUW/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;Voir sur Facebook ↗️&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="thumb-strip"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="https://www.facebook.com/share/1FDzH3kpUW/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;&lt;img src="images/labo-win-pharma-1.jpg" alt="Win Pharma 1" /&gt;&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="https://www.facebook.com/share/1FDzH3kpUW/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;&lt;img src="images/labo-win-pharma-2.jpg" alt="Win Pharma 2" /&gt;&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gallery-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="gallery-header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="gallery-title"&gt;Laboratoire Pharmidal NS&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a class="fb-badge" href="https://www.facebook.com/share/1Bk1vsUjGg/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;Voir sur Facebook ↗️&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="thumb-strip"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="https://www.facebook.com/share/1Bk1vsUjGg/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;&lt;img src="images/labo-pharmidal-ns-1.jpg" alt="Pharmidal NS 1" /&gt;&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="https://www.facebook.com/share/1Bk1vsUjGg/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;&lt;img src="images/labo-pharmidal-ns-2.jpg" alt="Pharmidal NS 2" /&gt;&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="https://www.facebook.com/share/1Bk1vsUjGg/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;&lt;img src="images/labo-pharmidal-ns-3.jpg" alt="Pharmidal NS 3" /&gt;&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="https://www.facebook.com/share/1Bk1vsUjGg/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;&lt;img src="images/labo-pharmidal-ns-4.jpg" alt="Pharmidal NS 4" /&gt;&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Section Conférences --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="conferences"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="section-title"&gt;🎤 Conférences &amp; Partages d'expériences&lt;/h2&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gallery-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="gallery-header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="gallery-title"&gt;Conférence — Marriott Constantine&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a class="fb-badge" href="https://www.facebook.com/share/1DuwgmMTjN/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;Voir sur Facebook ↗️&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="thumb-strip"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="https://www.facebook.com/share/1DuwgmMTjN/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;&lt;img src="images/conference-marriott-constantine-1.jpg" alt="Marriott Constantine 1" /&gt;&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="https://www.facebook.com/share/1DuwgmMTjN/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;&lt;img src="images/conference-marriott-constantine-2.jpg" alt="Marriott Constantine 2" /&gt;&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="https://www.facebook.com/share/1DuwgmMTjN/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;&lt;img src="images/conference-marriott-constantine-3.jpg" alt="Marriott Constantine 3" /&gt;&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Section Archives cliquables vers Facebook --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="archives"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="section-title"&gt;📁 Archives — Éditions passées (cliquer pour voir sur Facebook)&lt;/h2&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- ALGER --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="archive-city-block"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="city-name"&gt;Alger&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="year-label"&gt;2026 • Octobre &amp; Juillet&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="thumb-strip"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/1E6YXa3Rw7/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Groupe d'Alger Octobre 2026"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/alger-oct-2026-1.jpg" alt="Alger Octobre 2026 - Salle" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/1E6YXa3Rw7/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Groupe d'Alger Octobre 2026 - Diplômes"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/alger-oct-2026-2.jpg" alt="Alger Octobre 2026 - Groupe" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/1GBATDbcWq/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Fin de formation Alger Juillet 2026"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/alger-juillet-2026-1.jpg" alt="Alger Juillet 2026 - Salle" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/1GBATDbcWq/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Fin de formation Alger Juillet 2026"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/alger-juillet-2026-2.jpg" alt="Alger Juillet 2026 - Groupe intérieur" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/1GBATDbcWq/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Fin de formation Alger Juillet 2026"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/alger-juillet-2026-3.jpg" alt="Alger Juillet 2026 - Groupe extérieur" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/18w96e3KMF/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Session Alger Juillet 2026"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/alger-juillet-2026-affiche.jpg" alt="Affiche Alger Juillet 2026" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- CONSTANTINE --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="archive-city-block"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="city-name"&gt;Constantine&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="year-label"&gt;2026 • Octobre &amp; Septembre&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="thumb-strip"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/19qRz4xMZ2/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Constantine Octobre 2026"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/constantine-oct-2026.jpg" alt="Constantine Octobre 2026" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/1VrMmcUkvc/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Fin de formation Constantine Septembre 2026"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/constantine-sept-2026.jpg" alt="Fin de formation Constantine Septembre 2026" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/1EXWUCZ4QA/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Session Constantine Septembre 2026"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/constantine-sept-2026-affiche.jpg" alt="Session Constantine Septembre 2026" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- ANNABA --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="archive-city-block"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="city-name"&gt;Annaba&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="year-label"&gt;2026 • Novembre, Août &amp; Juillet&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="thumb-strip"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/1A7PPS7y7R/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Annaba Novembre 2026"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/annaba-nov-2026.jpg" alt="Annaba Novembre 2026" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/1CS4biHr3e/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Fin de formation Annaba Août 2026"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/annaba-aout-2026.jpg" alt="Fin de formation Annaba Août 2026" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/19U8GpKTj9/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Session Annaba Août 2026"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/annaba-aout-2026-affiche.jpg" alt="Session Annaba Août 2026" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/18XnXaxdWc/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Fin de formation Annaba Juillet 2026"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/annaba-juillet-2026.jpg" alt="Fin de formation Annaba Juillet 2026" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- SÉTIF --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="archive-city-block"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="city-name"&gt;Sétif&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="year-label"&gt;2026 • Hôtel Park Mall&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="thumb-strip"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="https://www.facebook.com/share/p/1FQamA8yLS/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Session Sétif Octobre 2026"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;img src="images/setif-oct-2026.jpg" alt="Session Sétif Park Mall Octobre 2026" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a class="reel-pill" href="https://www.facebook.com/share/r/19D5etLUc3/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;🎬 Reel Park Mall Octobre ↗️&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a class="reel-pill" href="https://www.facebook.com/share/r/1FJnc9nmCA/?mibextid=wwXIfr" target="_blank" rel="noopener"&gt;🎬 Reel Eventis Sétif ↗️&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Formulaire Google Forms intégré --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="inscription"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 class="section-title"&gt;📋 Formulaire d'inscription&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-wrapper"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;iframe</p>
-<p class="p1"><span class="Apple-converted-space">          </span>src="https://docs.google.com/forms/d/e/1FAIpQLSdi9i5JN6D8FUrFZNZ-Enbf88Vok4Kx4kPgENBp7JleCUGMfg/viewform?embedded=true"</p>
-<p class="p1"><span class="Apple-converted-space">          </span>title="Formulaire d'inscription Eventis Academy"</p>
-<p class="p1"><span class="Apple-converted-space">          </span>loading="lazy"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>Chargement du formulaire…</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/iframe&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="form-fallback"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>Si le formulaire ne s'affiche pas correctement,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="https://docs.google.com/forms/d/e/1FAIpQLSdi9i5JN6D8FUrFZNZ-Enbf88Vok4Kx4kPgENBp7JleCUGMfg/viewform?usp=publish-editor" target="_blank" rel="noopener"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>cliquez ici pour l'ouvrir en plein écran</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/a&gt;.</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Bouton fixe en bas --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="sticky-cta"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#inscription"&gt;📋 REMPLIR LE FORMULAIRE&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+  <div class="container">
+    <!-- En-tête -->
+    <header class="hero">
+      <div class="logo-ring">
+        <img src="images/logo.jpg" alt="Eventis Academy Logo" />
+      </div>
+      <h1>EVENTIS ACADEMY</h1>
+      <p class="subtitle">Formations pratiques • Accompagnement • Développement des compétences</p>
+      <p class="tagline">✦ Learning by doing</p>
+
+      <div class="socials">
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/eventis.academy?lqvp=Z3c0eGMwZzVia3Jp" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        </a>
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/share/1CPDC1ixSh/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </a>
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@eventis.academy?_r=1&_t=ZS-9BjmvP3PorE" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Prochaines sessions -->
+    <div class="sessions-box">
+      <p><span class="dot"></span><strong>Constantine :</strong> 02-03-04-05 Décembre 2026</p>
+      <p><span class="dot"></span><strong>Alger (Val d'Hydra) :</strong> 23-24-25-26 Décembre 2026</p>
+    </div>
+
+    <p class="stats">+7000 candidats formés • Alger • Constantine • Annaba • Sétif</p>
+
+    <!-- Navigation rapide -->
+    <nav class="quick-nav">
+      <a href="#formations">🎓 Formations</a>
+      <a href="#laboratoires">🧪 Laboratoires</a>
+      <a href="#conferences">🎤 Conférences</a>
+      <a href="#archives">📁 Archives</a>
+      <a href="#inscription">📋 Inscription</a>
+    </nav>
+
+    <!-- Section Formations à venir -->
+    <section id="formations">
+      <h2 class="section-title">🎓 Prochaines Formations — Décembre 2026</h2>
+
+      <a class="card" href="https://www.facebook.com/share/p/18hHmBKKBe/?mibextid=wwXIfr" target="_blank" rel="noopener">
+        <img src="images/constantine-dec-2026.jpg" alt="Formation Constantine Décembre 2026" />
+        <div class="card-body">
+          <div class="card-meta">Constantine • 02-03-04-05 Décembre</div>
+          <div class="card-title">Formation Délégué Médical, Pharmaceutique et Commercial</div>
+          <div class="card-sub">Animée par Dr. Mebarek Said • Voir l'affiche sur Facebook</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+
+      <a class="card" href="https://www.facebook.com/share/p/156w4L8Nwyo/?mibextid=wwXIfr" target="_blank" rel="noopener">
+        <img src="images/alger-dec-2026.jpg" alt="Formation Alger Décembre 2026" />
+        <div class="card-body">
+          <div class="card-meta">Alger (Val d'Hydra) • 23-24-25-26 Décembre</div>
+          <div class="card-title">Formation Délégué Médical, Pharmaceutique et Commercial</div>
+          <div class="card-sub">Animée par Dr. Mebarek Said • Voir l'affiche sur Facebook</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+    </section>
+
+    <!-- Section Laboratoires -->
+    <section id="laboratoires">
+      <h2 class="section-title">🧪 Formations — Laboratoires</h2>
+
+      <div class="gallery-card">
+        <div class="gallery-header">
+          <span class="gallery-title">Laboratoires New Galenica</span>
+          <a class="fb-badge" href="https://www.facebook.com/share/1FvCFNrDG3/?mibextid=wwXIfr" target="_blank" rel="noopener">Voir sur Facebook ↗</a>
+        </div>
+        <div class="thumb-strip">
+          <a href="https://www.facebook.com/share/1FvCFNrDG3/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="images/labo-new-galenica-1.jpg" alt="New Galenica 1" /></a>
+          <a href="https://www.facebook.com/share/1FvCFNrDG3/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="images/labo-new-galenica-2.jpg" alt="New Galenica 2" /></a>
+          <a href="https://www.facebook.com/share/1FvCFNrDG3/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="images/labo-new-galenica-3.jpg" alt="New Galenica 3" /></a>
+          <a href="https://www.facebook.com/share/1FvCFNrDG3/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="images/labo-new-galenica-4.jpg" alt="New Galenica 4" /></a>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-header">
+          <span class="gallery-title">Laboratoire Win Pharma</span>
+          <a class="fb-badge" href="https://www.facebook.com/share/1FDzH3kpUW/?mibextid=wwXIfr" target="_blank" rel="noopener">Voir sur Facebook ↗</a>
+        </div>
+        <div class="thumb-strip">
+          <a href="https://www.facebook.com/share/1FDzH3kpUW/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="images/labo-win-pharma-1.jpg" alt="Win Pharma 1" /></a>
+          <a href="https://www.facebook.com/share/1FDzH3kpUW/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="images/labo-win-pharma-2.jpg" alt="Win Pharma 2" /></a>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-header">
+          <span class="gallery-title">Laboratoire Pharmidal NS</span>
+          <a class="fb-badge" href="https://www.facebook.com/share/1Bk1vsUjGg/?mibextid=wwXIfr" target="_blank" rel="noopener">Voir sur Facebook ↗</a>
+        </div>
+        <div class="thumb-strip">
+          <a href="https://www.facebook.com/share/1Bk1vsUjGg/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="images/labo-pharmidal-ns-1.jpg" alt="Pharmidal NS 1" /></a>
+          <a href="https://www.facebook.com/share/1Bk1vsUjGg/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="images/labo-pharmidal-ns-2.jpg" alt="Pharmidal NS 2" /></a>
+          <a href="https://www.facebook.com/share/1Bk1vsUjGg/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="images/labo-pharmidal-ns-3.jpg" alt="Pharmidal NS 3" /></a>
+          <a href="https://www.facebook.com/share/1Bk1vsUjGg/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="images/labo-pharmidal-ns-4.jpg" alt="Pharmidal NS 4" /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Conférences -->
+    <section id="conferences">
+      <h2 class="section-title">🎤 Conférences & Partages d'expériences</h2>
+
+      <div class="gallery-card">
+        <div class="gallery-header">
+          <span class="gallery-title">Conférence — Marriott Constantine</span>
+          <a class="fb-badge" href="https://www.facebook.com/share/1DuwgmMTjN/?mibextid=wwXIfr" target="_blank" rel="noopener">Voir sur Facebook ↗</a>
+        </div>
+        <div class="thumb-strip">
+          <a href="https://www.facebook.com/share/1DuwgmMTjN/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="images/conference-marriott-constantine-1.jpg" alt="Marriott Constantine 1" /></a>
+          <a href="https://www.facebook.com/share/1DuwgmMTjN/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="images/conference-marriott-constantine-2.jpg" alt="Marriott Constantine 2" /></a>
+          <a href="https://www.facebook.com/share/1DuwgmMTjN/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="images/conference-marriott-constantine-3.jpg" alt="Marriott Constantine 3" /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Archives cliquables vers Facebook -->
+    <section id="archives">
+      <h2 class="section-title">📁 Archives — Éditions passées (cliquer pour voir sur Facebook)</h2>
+
+      <!-- ALGER -->
+      <div class="archive-city-block">
+        <div class="city-name">Alger</div>
+        <div>
+          <div class="year-label">2026 • Octobre & Juillet</div>
+          <div class="thumb-strip">
+            <a href="https://www.facebook.com/share/p/1E6YXa3Rw7/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Groupe d'Alger Octobre 2026">
+              <img src="images/alger-oct-2026-1.jpg" alt="Alger Octobre 2026 - Salle" />
+            </a>
+            <a href="https://www.facebook.com/share/p/1E6YXa3Rw7/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Groupe d'Alger Octobre 2026 - Diplômes">
+              <img src="images/alger-oct-2026-2.jpg" alt="Alger Octobre 2026 - Groupe" />
+            </a>
+            <a href="https://www.facebook.com/share/p/1GBATDbcWq/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Fin de formation Alger Juillet 2026">
+              <img src="images/alger-juillet-2026-1.jpg" alt="Alger Juillet 2026 - Salle" />
+            </a>
+            <a href="https://www.facebook.com/share/p/1GBATDbcWq/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Fin de formation Alger Juillet 2026">
+              <img src="images/alger-juillet-2026-2.jpg" alt="Alger Juillet 2026 - Groupe intérieur" />
+            </a>
+            <a href="https://www.facebook.com/share/p/1GBATDbcWq/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Fin de formation Alger Juillet 2026">
+              <img src="images/alger-juillet-2026-3.jpg" alt="Alger Juillet 2026 - Groupe extérieur" />
+            </a>
+            <a href="https://www.facebook.com/share/p/18w96e3KMF/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Session Alger Juillet 2026">
+              <img src="images/alger-juillet-2026-affiche.jpg" alt="Affiche Alger Juillet 2026" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONSTANTINE -->
+      <div class="archive-city-block">
+        <div class="city-name">Constantine</div>
+        <div>
+          <div class="year-label">2026 • Octobre & Septembre</div>
+          <div class="thumb-strip">
+            <a href="https://www.facebook.com/share/p/19qRz4xMZ2/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Constantine Octobre 2026">
+              <img src="images/constantine-oct-2026.jpg" alt="Constantine Octobre 2026" />
+            </a>
+            <a href="https://www.facebook.com/share/p/1VrMmcUkvc/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Fin de formation Constantine Septembre 2026">
+              <img src="images/constantine-sept-2026.jpg" alt="Fin de formation Constantine Septembre 2026" />
+            </a>
+            <a href="https://www.facebook.com/share/p/1EXWUCZ4QA/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Session Constantine Septembre 2026">
+              <img src="images/constantine-sept-2026-affiche.jpg" alt="Session Constantine Septembre 2026" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANNABA -->
+      <div class="archive-city-block">
+        <div class="city-name">Annaba</div>
+        <div>
+          <div class="year-label">2026 • Novembre, Août & Juillet</div>
+          <div class="thumb-strip">
+            <a href="https://www.facebook.com/share/p/1A7PPS7y7R/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Annaba Novembre 2026">
+              <img src="images/annaba-nov-2026.jpg" alt="Annaba Novembre 2026" />
+            </a>
+            <a href="https://www.facebook.com/share/p/1CS4biHr3e/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Fin de formation Annaba Août 2026">
+              <img src="images/annaba-aout-2026.jpg" alt="Fin de formation Annaba Août 2026" />
+            </a>
+            <a href="https://www.facebook.com/share/p/19U8GpKTj9/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Session Annaba Août 2026">
+              <img src="images/annaba-aout-2026-affiche.jpg" alt="Session Annaba Août 2026" />
+            </a>
+            <a href="https://www.facebook.com/share/p/18XnXaxdWc/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Fin de formation Annaba Juillet 2026">
+              <img src="images/annaba-juillet-2026.jpg" alt="Fin de formation Annaba Juillet 2026" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SÉTIF -->
+      <div class="archive-city-block">
+        <div class="city-name">Sétif</div>
+        <div>
+          <div class="year-label">2026 • Hôtel Park Mall</div>
+          <div class="thumb-strip">
+            <a href="https://www.facebook.com/share/p/1FQamA8yLS/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Session Sétif Octobre 2026">
+              <img src="images/setif-oct-2026.jpg" alt="Session Sétif Park Mall Octobre 2026" />
+            </a>
+          </div>
+          <div>
+            <a class="reel-pill" href="https://www.facebook.com/share/r/19D5etLUc3/?mibextid=wwXIfr" target="_blank" rel="noopener">🎬 Reel Park Mall Octobre ↗</a>
+            <a class="reel-pill" href="https://www.facebook.com/share/r/1FJnc9nmCA/?mibextid=wwXIfr" target="_blank" rel="noopener">🎬 Reel Eventis Sétif ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulaire Google Forms intégré -->
+    <section id="inscription">
+      <h2 class="section-title">📋 Formulaire d'inscription</h2>
+      <div class="form-wrapper">
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLSdi9i5JN6D8FUrFZNZ-Enbf88Vok4Kx4kPgENBp7JleCUGMfg/viewform?embedded=true"
+          title="Formulaire d'inscription Eventis Academy"
+          loading="lazy">
+          Chargement du formulaire…
+        </iframe>
+      </div>
+      <p class="form-fallback">
+        Si le formulaire ne s'affiche pas correctement,
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdi9i5JN6D8FUrFZNZ-Enbf88Vok4Kx4kPgENBp7JleCUGMfg/viewform?usp=publish-editor" target="_blank" rel="noopener">
+          cliquez ici pour l'ouvrir en plein écran
+        </a>.
+      </p>
+    </section>
+  </div>
+
+  <!-- Bouton fixe en bas -->
+  <div class="sticky-cta">
+    <a href="#inscription">📋 REMPLIR LE FORMULAIRE</a>
+  </div>
 </body>
 </html>
