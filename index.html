@@ -33,6 +33,7 @@
       color: var(--text-main);
       line-height: 1.5;
       padding-bottom: 92px;
+      overflow-x: hidden;
     }
 
     .container {
@@ -315,13 +316,17 @@
     /* Archives par ville */
     .archive-city-block {
       display: grid;
-      grid-template-columns: 96px 1fr;
+      grid-template-columns: 96px minmax(0, 1fr);
       gap: 12px;
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
+    }
+
+    .archive-city-block > div {
+      min-width: 0;
     }
 
     .city-name {
@@ -332,11 +337,50 @@
       padding-top: 2px;
     }
 
-    .year-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      font-weight: 600;
+    .archive-items-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .archive-items-row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .archive-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .archive-year {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    .archive-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      display: block;
+      transition: transform 0.15s ease;
+    }
+
+    .archive-item:hover img {
+      transform: scale(1.04);
     }
 
     .reel-pill {
@@ -468,7 +512,7 @@
           <div class="card-title">Formation Délégué Médical, Pharmaceutique et Commercial</div>
           <div class="card-sub">Animée par Dr. Mebarek Said • Voir l'affiche sur Facebook</div>
         </div>
-        <span class="card-arrow">↗</span>
+        <span class="card-arrow">↗️</span>
       </a>
 
       <a class="card" href="https://www.facebook.com/share/p/156w4L8Nwyo/?mibextid=wwXIfr" target="_blank" rel="noopener">
@@ -478,7 +522,7 @@
           <div class="card-title">Formation Délégué Médical, Pharmaceutique et Commercial</div>
           <div class="card-sub">Animée par Dr. Mebarek Said • Voir l'affiche sur Facebook</div>
         </div>
-        <span class="card-arrow">↗</span>
+        <span class="card-arrow">↗️</span>
       </a>
     </section>
 
@@ -489,7 +533,7 @@
       <div class="gallery-card">
         <div class="gallery-header">
           <span class="gallery-title">Laboratoires New Galenica</span>
-          <a class="fb-badge" href="https://www.facebook.com/share/1FvCFNrDG3/?mibextid=wwXIfr" target="_blank" rel="noopener">Voir sur Facebook ↗</a>
+          <a class="fb-badge" href="https://www.facebook.com/share/1FvCFNrDG3/?mibextid=wwXIfr" target="_blank" rel="noopener">Voir sur Facebook ↗️</a>
         </div>
         <div class="thumb-strip">
           <a href="https://www.facebook.com/share/1FvCFNrDG3/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="labo-new-galenica-1.jpg" alt="New Galenica 1" /></a>
@@ -502,7 +546,7 @@
       <div class="gallery-card">
         <div class="gallery-header">
           <span class="gallery-title">Laboratoire Win Pharma</span>
-          <a class="fb-badge" href="https://www.facebook.com/share/1FDzH3kpUW/?mibextid=wwXIfr" target="_blank" rel="noopener">Voir sur Facebook ↗</a>
+          <a class="fb-badge" href="https://www.facebook.com/share/1FDzH3kpUW/?mibextid=wwXIfr" target="_blank" rel="noopener">Voir sur Facebook ↗️</a>
         </div>
         <div class="thumb-strip">
           <a href="https://www.facebook.com/share/1FDzH3kpUW/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="labo-win-pharma-1.jpg" alt="Win Pharma 1" /></a>
@@ -513,7 +557,7 @@
       <div class="gallery-card">
         <div class="gallery-header">
           <span class="gallery-title">Laboratoire Pharmidal NS</span>
-          <a class="fb-badge" href="https://www.facebook.com/share/1Bk1vsUjGg/?mibextid=wwXIfr" target="_blank" rel="noopener">Voir sur Facebook ↗</a>
+          <a class="fb-badge" href="https://www.facebook.com/share/1Bk1vsUjGg/?mibextid=wwXIfr" target="_blank" rel="noopener">Voir sur Facebook ↗️</a>
         </div>
         <div class="thumb-strip">
           <a href="https://www.facebook.com/share/1Bk1vsUjGg/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="labo-pharmidal-ns-1.jpg" alt="Pharmidal NS 1" /></a>
@@ -531,7 +575,7 @@
       <div class="gallery-card">
         <div class="gallery-header">
           <span class="gallery-title">Conférence — Marriott Constantine</span>
-          <a class="fb-badge" href="https://www.facebook.com/share/1DuwgmMTjN/?mibextid=wwXIfr" target="_blank" rel="noopener">Voir sur Facebook ↗</a>
+          <a class="fb-badge" href="https://www.facebook.com/share/1DuwgmMTjN/?mibextid=wwXIfr" target="_blank" rel="noopener">Voir sur Facebook ↗️</a>
         </div>
         <div class="thumb-strip">
           <a href="https://www.facebook.com/share/1DuwgmMTjN/?mibextid=wwXIfr" target="_blank" rel="noopener"><img src="conference-marriott-constantine-1.jpg" alt="Marriott Constantine 1" /></a>
@@ -548,88 +592,92 @@
       <!-- ALGER -->
       <div class="archive-city-block">
         <div class="city-name">Alger</div>
-        <div>
-          <div class="year-label">___ 2022 ___ ___ 2024 ___ ___ 2025 ___ ___ 2026 ___</div>
-          <div class="thumb-strip">
-            <a href="https://www.facebook.com/share/p/18tM4Wpupe/" target="_blank" rel="noopener" title="Groupe d'Alger 2022">
-              <img src="alger-2022.jpg" alt="Alger 2022" />
-            </a>
-            <a href="https://www.facebook.com/share/p/19VpnWPKvC/" target="_blank" rel="noopener" title="Groupe d'Alger 2024">
-              <img src="alger2024.jpg" alt="Alger 2024 - Groupe" />
-            </a>
-            <a href="https://www.facebook.com/share/p/1EAnWWqhnK/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Groupe d'Alger 2025">
-              <img src="alger2025.jpg" alt="Alger 2025" />
-            </a>
-            <a href="https://www.facebook.com/share/p/19GgFNU8w5/" target="_blank" rel="noopener" title="Groupe d'Alger 2026">
-              <img src="Alger-2026.jpg" alt="Alger 2026" />
-            </a>
-          </div>
+        <div class="archive-items-row">
+          <a class="archive-item" href="https://www.facebook.com/share/p/18tM4Wpupe/" target="_blank" rel="noopener" title="Groupe d'Alger 2022">
+            <span class="archive-year">2022</span>
+            <img src="alger-2022.jpg" alt="Alger 2022" />
+          </a>
+          <a class="archive-item" href="https://www.facebook.com/share/p/19VpnWPKvC/" target="_blank" rel="noopener" title="Groupe d'Alger 2024">
+            <span class="archive-year">2024</span>
+            <img src="alger2024.jpg" alt="Alger 2024 - Groupe" />
+          </a>
+          <a class="archive-item" href="https://www.facebook.com/share/p/1EAnWWqhnK/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Groupe d'Alger 2025">
+            <span class="archive-year">2025</span>
+            <img src="alger2025.jpg" alt="Alger 2025" />
+          </a>
+          <a class="archive-item" href="https://www.facebook.com/share/p/19GgFNU8w5/" target="_blank" rel="noopener" title="Groupe d'Alger 2026">
+            <span class="archive-year">2026</span>
+            <img src="Alger-2026.jpg" alt="Alger 2026" />
+          </a>
         </div>
       </div>
 
       <!-- CONSTANTINE -->
       <div class="archive-city-block">
         <div class="city-name">Constantine</div>
-        <div>
-          <div class="year-label">___ 2023 ___ ___ 2025 ___ ___ 2025 ___ ___ 2026 ___</div>
-          <div class="thumb-strip">
-            <a href="https://www.facebook.com/share/p/1G1m5QAJHo/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Constantine 2023">
-              <img src="Constantine-2023.jpg" alt="Constantine 2023" />
-            </a>
-            <a href="https://www.facebook.com/share/p/1KCStNTo8e/" target="_blank" rel="noopener" title="Constantine Fevrier 2025">
-              <img src="Constantine-2025-2.jpg" alt="Constantine Fevrier 2025" />
-            </a>
-            <a href="https://www.facebook.com/share/p/1ETaEu3quc/" target="_blank" rel="noopener" title="Constantine Avril 2025">
-              <img src="Constantine-2025.jpg" alt="Constantine Avril 2025" />
-            </a>
-            <a href="https://www.facebook.com/share/p/151MQyWR7VR/" target="_blank" rel="noopener" title="Constantine 2026">
-              <img src="Constantine-2026.jpg" alt="Constantine 2026" />
-            </a>
-          </div>
+        <div class="archive-items-row">
+          <a class="archive-item" href="https://www.facebook.com/share/p/1G1m5QAJHo/?mibextid=wwXIfr" target="_blank" rel="noopener" title="Constantine 2023">
+            <span class="archive-year">2023</span>
+            <img src="Constantine-2023.jpg" alt="Constantine 2023" />
+          </a>
+          <a class="archive-item" href="https://www.facebook.com/share/p/1KCStNTo8e/" target="_blank" rel="noopener" title="Constantine Fevrier 2025">
+            <span class="archive-year">2025</span>
+            <img src="Constantine-2025-2.jpg" alt="Constantine Fevrier 2025" />
+          </a>
+          <a class="archive-item" href="https://www.facebook.com/share/p/1ETaEu3quc/" target="_blank" rel="noopener" title="Constantine Avril 2025">
+            <span class="archive-year">2025</span>
+            <img src="Constantine-2025.jpg" alt="Constantine Avril 2025" />
+          </a>
+          <a class="archive-item" href="https://www.facebook.com/share/p/151MQyWR7VR/" target="_blank" rel="noopener" title="Constantine 2026">
+            <span class="archive-year">2026</span>
+            <img src="Constantine-2026.jpg" alt="Constantine 2026" />
+          </a>
         </div>
       </div>
 
       <!-- ANNABA -->
       <div class="archive-city-block">
         <div class="city-name">Annaba</div>
-        <div>
-          <div class="year-label">___ 2023 ___ ___ 2024 ___ ___ 2024 ___ ___ 2026 ___</div>
-          <div class="thumb-strip">
-            <a href="https://www.facebook.com/share/p/1A7zYFxu9W/" target="_blank" rel="noopener" title="Annaba 2023">
-              <img src="Annaba-2023.jpg" alt="Annaba 2023" />
-            </a>
-            <a href="https://www.facebook.com/share/p/1F1jtt6zJZ/" target="_blank" rel="noopener" title="Annaba Aout 2024">
-              <img src="Annaba-2024-2.jpg" alt="Annaba Aout 2024" />
-            </a>
-            <a href="https://www.facebook.com/share/p/1Wnn2RnRJk/" target="_blank" rel="noopener" title="Annaba Octobre 2024">
-              <img src="Annaba-2024.jpg" alt="Annaba Octobre 2024" />
-            </a>
-            <a href="https://www.facebook.com/share/p/1E7VwgkWjZ/" target="_blank" rel="noopener" title="Annaba 2026">
-              <img src="Annaba-2026.jpg" alt="Annaba 2026" />
-            </a>
-          </div>
+        <div class="archive-items-row">
+          <a class="archive-item" href="https://www.facebook.com/share/p/1A7zYFxu9W/" target="_blank" rel="noopener" title="Annaba 2023">
+            <span class="archive-year">2023</span>
+            <img src="Annaba-2023.jpg" alt="Annaba 2023" />
+          </a>
+          <a class="archive-item" href="https://www.facebook.com/share/p/1F1jtt6zJZ/" target="_blank" rel="noopener" title="Annaba Aout 2024">
+            <span class="archive-year">2024</span>
+            <img src="Annaba-2024-2.jpg" alt="Annaba Aout 2024" />
+          </a>
+          <a class="archive-item" href="https://www.facebook.com/share/p/1Wnn2RnRJk/" target="_blank" rel="noopener" title="Annaba Octobre 2024">
+            <span class="archive-year">2024</span>
+            <img src="Annaba-2024.jpg" alt="Annaba Octobre 2024" />
+          </a>
+          <a class="archive-item" href="https://www.facebook.com/share/p/1E7VwgkWjZ/" target="_blank" rel="noopener" title="Annaba 2026">
+            <span class="archive-year">2026</span>
+            <img src="Annaba-2026.jpg" alt="Annaba 2026" />
+          </a>
         </div>
       </div>
 
       <!-- SÉTIF -->
       <div class="archive-city-block">
         <div class="city-name">Sétif</div>
-        <div>
-          <div class="year-label">___ 2023 ___ ___ 2024 ___ ___ 2024 ___ ___ 2026 ___</div>
-          <div class="thumb-strip">
-            <a href="https://www.facebook.com/share/p/1JsvKQn4sL/" target="_blank" rel="noopener" title="Sétif 2023">
-              <img src="Setif-2023.jpg" alt="Sétif 2023" />
-            </a>
-            <a href="https://www.facebook.com/share/p/1CCcgAGdJF/" target="_blank" rel="noopener" title="Sétif Mars 2024">
-              <img src="Setif-2024-2.jpg" alt="Sétif Mars 2024" />
-            </a>
-            <a href="https://www.facebook.com/share/p/1TqonbPTeh/" target="_blank" rel="noopener" title="Sétif Décembre 2024">
-              <img src="Setif-2024.jpg" alt="Sétif Décembre 2024" />
-            </a>
-            <a href="https://www.facebook.com/share/p/1CTPxiFaNi/" target="_blank" rel="noopener" title="Sétif 2026">
-              <img src="Setif-2026.jpg" alt="Sétif 2026" />
-            </a>
-          </div>
+        <div class="archive-items-row">
+          <a class="archive-item" href="https://www.facebook.com/share/p/1JsvKQn4sL/" target="_blank" rel="noopener" title="Sétif 2023">
+            <span class="archive-year">2023</span>
+            <img src="Setif-2023.jpg" alt="Sétif 2023" />
+          </a>
+          <a class="archive-item" href="https://www.facebook.com/share/p/1CCcgAGdJF/" target="_blank" rel="noopener" title="Sétif Mars 2024">
+            <span class="archive-year">2024</span>
+            <img src="Setif-2024-2.jpg" alt="Sétif Mars 2024" />
+          </a>
+          <a class="archive-item" href="https://www.facebook.com/share/p/1TqonbPTeh/" target="_blank" rel="noopener" title="Sétif Décembre 2024">
+            <span class="archive-year">2024</span>
+            <img src="Setif-2024.jpg" alt="Sétif Décembre 2024" />
+          </a>
+          <a class="archive-item" href="https://www.facebook.com/share/p/1CTPxiFaNi/" target="_blank" rel="noopener" title="Sétif 2026">
+            <span class="archive-year">2026</span>
+            <img src="Setif-2026.jpg" alt="Sétif 2026" />
+          </a>
         </div>
       </div>
     </section>
@@ -646,7 +694,7 @@
         </iframe>
       </div>
       <p class="form-fallback">
-        Si le formulaire ne s'affiche pas correctement,
+       Vos reponses sont enregistrées automatiquement - Réponse sous 24h à 48h,
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSdi9i5JN6D8FUrFZNZ-Enbf88Vok4Kx4kPgENBp7JleCUGMfg/viewform?usp=publish-editor" target="_blank" rel="noopener">
           cliquez ici pour l'ouvrir en plein écran
         </a>.
